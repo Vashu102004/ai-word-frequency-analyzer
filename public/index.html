@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gemini AI Word Analyzer</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- HEADER -->
+
+        <header class="header">
+
+            <div class="brand">
+
+                <svg class="gemini-logo" viewBox="0 0 48 48" fill="none">
+
+                    <defs>
+                        <linearGradient id="geminiGradient" x1="5" y1="5" x2="43" y2="43">
+                            <stop offset="0%" stop-color="#4285F4"/>
+                            <stop offset="35%" stop-color="#EA4335"/>
+                            <stop offset="65%" stop-color="#FBBC05"/>
+                            <stop offset="100%" stop-color="#34A853"/>
+                        </linearGradient>
+                    </defs>
+
+                    <path
+                        d="M24 2C26.5 14 34 21.5 46 24C34 26.5 26.5 34 24 46C21.5 34 14 26.5 2 24C14 21.5 21.5 14 24 2Z"
+                        fill="url(#geminiGradient)"
+                    />
+
+                </svg>
+
+                <h1>Gemini <span>Analyzer</span></h1>
+
+            </div>
+
+            <p>AI-Powered Word Frequency & Writing Assistant</p>
+
+            <!-- THEME BUTTON -->
+
+            <button id="themeToggle" class="theme-toggle" type="button">
+                🌙 Dark Mode
+            </button>
+
+        </header>
+
+        <!-- MAIN CONTENT -->
+
+        <main class="main-content">
+
+            <!-- INPUT SECTION -->
+
+            <section class="input-section">
+
+                <div class="section-heading">
+
+                    <h2>✦ AI Writing Assistant</h2>
+
+                    <p>Enter your text and let Gemini AI analyze it.</p>
+
+                </div>
+
+                <!-- SENTENCE INPUT -->
+
+                <div class="form-group">
+
+                    <label for="sentence">Enter Your Sentence</label>
+
+                    <textarea
+                        id="sentence"
+                        placeholder="Write something here... Let AI analyze your text."
+                        rows="5"></textarea>
+
+                </div>
+
+                <!-- TARGET WORD -->
+
+                <div class="form-group">
+
+                    <label for="targetword">Word to Analyze</label>
+
+                    <input
+                        type="text"
+                        id="targetword"
+                        placeholder="Enter a target word...">
+
+                </div>
+
+                <!-- API KEY -->
+
+                <div class="api-key-section">
+
+                    <label for="apikey">Google AI API Key</label>
+
+                    <input
+                        type="password"
+                        id="apikey"
+                        placeholder="API key is configured on the server"
+                        autocomplete="off"
+                        disabled>
+
+                    <small>
+                        Gemini API key is securely managed through your backend .env file.
+                    </small>
+
+                </div>
+
+                <!-- BUTTONS -->
+
+                <div class="button-group">
+
+                    <button id="analyzeBtn" class="btn btn-primary">
+                        ✦ Analyze Frequency
+                    </button>
+
+                    <button id="grammarBtn" class="btn btn-secondary">
+                        ✓ Check Grammar
+                    </button>
+
+                    <button id="improveBtn" class="btn btn-secondary">
+                        ✨ Improve Sentence
+                    </button>
+
+                    <button id="SuggestBtn" class="btn btn-secondary">
+                        ✧ Get Suggestions
+                    </button>
+
+                </div>
+
+            </section>
+
+            <!-- RESULTS SECTION -->
+
+            <section class="results-section">
+
+                <!-- FREQUENCY -->
+
+                <div class="result-card">
+
+                    <div class="card-heading">
+                        <span class="card-icon blue-icon">01</span>
+                        <h3>Frequency Analysis</h3>
+                    </div>
+
+                    <div id="frequencyContent" class="result-content">
+                        Results will appear here...
+                    </div>
+
+                </div>
+
+                <!-- GRAMMAR -->
+
+                <div class="result-card">
+
+                    <div class="card-heading">
+                        <span class="card-icon red-icon">02</span>
+                        <h3>Grammar Check</h3>
+                    </div>
+
+                    <div id="grammarContent" class="result-content">
+                        Grammar analysis will appear here...
+                    </div>
+
+                </div>
+
+                <!-- IMPROVEMENT -->
+
+                <div class="result-card">
+
+                    <div class="card-heading">
+                        <span class="card-icon yellow-icon">03</span>
+                        <h3>AI Sentence Improvement</h3>
+                    </div>
+
+                    <div id="improveContent" class="result-content">
+                        Improved sentence will appear here...
+                    </div>
+
+                </div>
+
+                <!-- SUGGESTIONS -->
+
+                <div class="result-card">
+
+                    <div class="card-heading">
+                        <span class="card-icon green-icon">04</span>
+                        <h3>Word Suggestions</h3>
+                    </div>
+
+                    <div id="SuggestionsContent" class="result-content">
+                        Suggestions will appear here...
+                    </div>
+
+                </div>
+
+                <!-- ALL WORDS -->
+
+                <div class="result-card">
+
+                    <div class="card-heading">
+                        <span class="card-icon blue-icon">05</span>
+                        <h3>All Words Frequency</h3>
+                    </div>
+
+                    <div id="WordCloudContent" class="result-content">
+                        Word frequency will appear here...
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+        <!-- FOOTER -->
+
+        <footer>
+
+            <div class="footer-brand">
+
+                <svg viewBox="0 0 48 48" fill="none">
+
+                    <defs>
+                        <linearGradient id="footerGeminiGradient" x1="5" y1="5" x2="43" y2="43">
+                            <stop offset="0%" stop-color="#4285F4"/>
+                            <stop offset="35%" stop-color="#EA4335"/>
+                            <stop offset="65%" stop-color="#FBBC05"/>
+                            <stop offset="100%" stop-color="#34A853"/>
+                        </linearGradient>
+                    </defs>
+
+                    <path
+                        d="M24 2C26.5 14 34 21.5 46 24C34 26.5 26.5 34 24 46C21.5 34 14 26.5 2 24C14 21.5 21.5 14 24 2Z"
+                        fill="url(#footerGeminiGradient)"
+                    />
+
+                </svg>
+
+                <span>Gemini Analyzer</span>
+
+            </div>
+
+            <p>Powered by Google Gemini AI</p>
+
+            <small>
+                Built with HTML, CSS, JavaScript, Node.js & Express
+            </small>
+
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

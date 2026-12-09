@@ -1,0 +1,25 @@
+{
+  "name": "ai-project",
+  "version": "1.0.0",
+  "description": "<!-- # 🤖 AI-Powered Word Frequency Analyzer",
+  "main": "script.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Vashu102004/ai-word-frequency-analyzer.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Vashu102004/ai-word-frequency-analyzer/issues"
+  },
+  "homepage": "https://github.com/Vashu102004/ai-word-frequency-analyzer#readme",
+  "dependencies": {
+    "@google/genai": "^3.8.0",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0"
+  }
+}
