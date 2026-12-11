@@ -1,70 +1,84 @@
-const { GoogleGenAI } = require("@google/genai");
 const express = require("express");
 const dotenv = require("dotenv");
+const { GoogleGenAI } = require("@google/genai");
 
 dotenv.config();
 
 const app = express();
+const PORT = 8080;
+
+// API KEY CHECK
+if (!process.env.GEMINI_API_KEY) {
+    console.error("GEMINI_API_KEY is missing in .env file");
+    process.exit(1);
+}
+
+// Gemini Configuration
 const ai = new GoogleGenAI({
     apiKey: process.env.GEMINI_API_KEY
 });
-app.use(express.static("public"));
-app.use(express.json());
-const PORT = 8080;
+const MODEL = "gemini-3.5-flash-lite";
 
+// Middleware
+app.use(express.json());
+app.use(express.static("public"));
+
+// ======================================
+// HOME ROUTE
+// ======================================
+
+app.get("/", (req, res) => {
+    res.sendFile(__dirname + "/public/index.html");
+});
+
+// ======================================
+// TEST GEMINI API
+// ======================================
 
 app.get("/test-gemini", async (req, res) => {
     try {
         const response = await ai.models.generateContent({
-          model: "gemini-3.5-flash-lite",
-            contents: "Say Hello Vashu! Gemini AI is connected successfully."
-        });
-
-        res.send(response.text);
-
-    } catch (error) {
-        console.log(error);
-        res.status(500).send("Gemini API Error");
-    }
-});
-app.post("/api/grammar", async (req, res) => {
-    try {
-        const { sentence } = req.body;
-
-        if (!sentence) {
-            return res.status(400).json({
-                error: "Please enter a sentence!"
-            });
-        }
-
-        const response = await ai.models.generateContent({
-            model: "gemini-3.5-flash-lite",
-            contents: `Correct the grammar of this sentence.
-            Return only the corrected sentence.
-            Do not explain anything.
-
-            Sentence: ${sentence}`
+            model: MODEL,
+            contents: "Say Hello Vashu! Gemini AI is working."
         });
 
         res.json({
-            correctedSentence: response.text
+            success: true,
+            message: response.text
         });
 
     } catch (error) {
-        console.log(error);
+        console.error("Gemini Test Error:", error);
 
         res.status(500).json({
-            error: "Something went wrong with Gemini AI."
+            success: false,
+            error: error.message
         });
     }
 });
 
 // ======================================
-// AI Sentence Improvement
+// COMMON AI FUNCTION
 // ======================================
 
-app.post("/api/improve", async (req, res) => {
+async function generateAI(prompt) {
+
+    const response = await ai.models.generateContent({
+        model: MODEL,
+        contents: prompt
+    });
+
+    return response.text;
+}
+
+// ======================================
+// GRAMMAR CHECK
+// ======================================
+
+app.post("/api/grammar", async (req, res) => {
+
     try {
+
         const { sentence } = req.body;
 
         if (!sentence || !sentence.trim()) {
@@ -73,29 +87,71 @@ app.post("/api/improve", async (req, res) => {
             });
         }
 
-        const response = await ai.models.generateContent({
-            model: "gemini-3.5-flash-lite",
-            contents: `Improve the following sentence to make it clearer and more natural.
-            Return only the improved sentence.
+        const result = await generateAI(`
+            Correct the grammar of this sentence.
+
+            Return only the corrected sentence.
             Do not explain anything.
 
-            Sentence: ${sentence}`
-        });
+            Sentence: ${sentence}
+        `);
 
         res.json({
-            improvedSentence: response.text
+            correctedSentence: result
         });
 
     } catch (error) {
-        console.log(error);
+
+        console.error("Grammar Error:", error);
 
         res.status(500).json({
-            error: "Something went wrong with Gemini AI."
+            error: error.message
         });
     }
 });
+
 // ======================================
-// AI Word Suggestions
+// SENTENCE IMPROVEMENT
+// ======================================
+
+app.post("/api/improve", async (req, res) => {
+
+    try {
+
+        const { sentence } = req.body;
+
+        if (!sentence || !sentence.trim()) {
+            return res.status(400).json({
+                error: "Please enter a sentence!"
+            });
+        }
+
+        const result = await generateAI(`
+            Improve this sentence.
+
+            Make it clear, natural and professional.
+
+            Return only the improved sentence.
+
+            Sentence: ${sentence}
+        `);
+
+        res.json({
+            improvedSentence: result
+        });
+
+    } catch (error) {
+
+        console.error("Improvement Error:", error);
+
+        res.status(500).json({
+            error: error.message
+        });
+    }
+});
+
+// ======================================
+// WORD SUGGESTIONS
 // ======================================
 
 app.post("/api/suggestions", async (req, res) => {
@@ -105,43 +161,46 @@ app.post("/api/suggestions", async (req, res) => {
         const { sentence, targetWord } = req.body;
 
         if (!sentence || !sentence.trim()) {
-
             return res.status(400).json({
                 error: "Please enter a sentence!"
             });
-
         }
 
-        const response = await ai.models.generateContent({
+        if (!targetWord || !targetWord.trim()) {
+            return res.status(400).json({
+                error: "Please enter a target word!"
+            });
+        }
 
-            model: "gemini-3.5-flash-lite",
+        const result = await generateAI(`
+            Suggest 5 synonyms for this word
+            according to the sentence context.
 
-            contents: `Suggest 5 synonyms for the given word based on the sentence context.
-
-            Return only a numbered list of words with their meanings.
-            Do not explain anything else.
+            Return a numbered list with meanings.
 
             Sentence: ${sentence}
 
-            Target Word: ${targetWord || "Suggest important words from the sentence"}`
-
-        });
+            Target Word: ${targetWord}
+        `);
 
         res.json({
-            suggestions: response.text
+            suggestions: result
         });
 
     } catch (error) {
 
-        console.log(error);
+        console.error("Suggestions Error:", error);
 
         res.status(500).json({
-            error: "Something went wrong with Gemini AI."
+            error: error.message
         });
-
     }
-
 });
+
+// ======================================
+// SERVER
+// ======================================
+
 app.listen(PORT, () => {
-    console.log(`Server running on port ${PORT}`);
+    console.log(`Server running at http://localhost:${PORT}`);
 });

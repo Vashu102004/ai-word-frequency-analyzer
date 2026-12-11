@@ -283,17 +283,14 @@ improveBtn.addEventListener("click", async () => {
 // AI Word Suggestions
 // ======================================
 
-suggestBtn.addEventListener("click", async () => {
+ssuggestBtn.addEventListener("click", async () => {
 
     let text = sentence.value.trim();
     let target = wordInput.value.trim();
 
-    if (text === "") {
-
-        alert("Please enter a sentence!");
-
+    if (text === "" || target === "") {
+        alert("Please enter sentence and target word!");
         return;
-
     }
 
     try {
@@ -326,7 +323,7 @@ suggestBtn.addEventListener("click", async () => {
 
     } catch (error) {
 
-        console.log("Suggestions Error:", error);
+        console.error(error);
 
         suggestionsContent.innerText = error.message;
 
